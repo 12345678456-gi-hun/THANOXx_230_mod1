@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "JetBrains Mono", monospace;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #00ff66 #0a100d;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a100d;
+}
+::-webkit-scrollbar-thumb {
+  background: #00b84d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00ff66;
+}
+
+body {
+  background-color: #050807;
+  color: #e8fdf2;
+  cursor: none; /* replaced by GhostCursor on devices that support hover+fine pointer */
+}
+
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Visible keyboard focus everywhere — accessibility floor, non-negotiable even in a cyberpunk theme */
+:focus-visible {
+  outline: 2px solid #00ff66;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.bg-redstone-grid {
+  background-color: #050807;
+  background-image: linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass-panel {
+  background: rgba(18, 26, 22, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 255, 102, 0.15);
+}
+
+.glass-panel-elevated {
+  background: rgba(18, 26, 22, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 255, 102, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 255, 102, 0.08);
+}
+
+.text-glow {
+  text-shadow: 0 0 12px rgba(0, 255, 102, 0.6);
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+}
+
+.glitch-text::before {
+  color: #5fe3dc;
+  z-index: -1;
+  animation: glitch-clip-1 2.8s infinite linear alternate-reverse;
+  left: 2px;
+}
+
+.glitch-text::after {
+  color: #ff3b30;
+  z-index: -2;
+  animation: glitch-clip-1 2.1s infinite linear alternate-reverse reverse;
+  left: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    display: none;
+  }
+}
